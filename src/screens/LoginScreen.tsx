@@ -13,8 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const BACKGROUND_IMAGE_URI =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuDZAR_Bhadz8rPmjcmFef3m_ozM6r78VepGU6VlAee7OAIsSIcrog5DzlhNdgz_i41LAL_YlITuvpmdDl0r8_OjDsHNnaDcH9GgOntUE0DD25nK2BQMwECUiEjEHijeBHUiafFJ1lC04o291BxDckGLuwEoNUvGzc2lICgrDm_5DNEc1on9fGrCyLg1C4pnu8Yr-WmR6YR8ZsOptnKGYzdsfGDZV7cU-WCubYMkwmKElqi03b8XZNtroFzkP8qp7yT4P-n0Isnl4Qw';
-const LOGO_URI =
-  'https://lh3.googleusercontent.com/aida/ADBb0uhUFAdT9zZ85saKg3ouIkFns_vu963FdD4uGulERa6szHGaeSPu84K2NY-_1fT1D8e80jLQaeBXTn_-QtKiP0L2uv4aacqqbx5Jsy091p5DKpoVzZalvrGeKgJaf4mTq-M5vDGwfIlyUk3zM5jLM_hjC06i1xoDK9Ik7zqj8v3fqg9-Ow4Al_afrPWpMAAanP6ajzCGRjCI6BN5nsIPTAmEnmX5ZMimXEJBeGWojK9xux19P-XY9zR0IGJpwEkEhGSYOYH9djZN';
+const OFFMAKER_LOGO = require('../assets/logo/offmaker.png');
 
 /** HTML `bg-gradient-to-r from-[#8168ff] to-[#ff9473]` 에 맞춘 2색 선형 보간 */
 const LOGIN_BUTTON_STRIP_COLORS = BuildTwoStopStripColors('#8168ff', '#ff9473', 56);
@@ -47,7 +46,13 @@ function BuildTwoStopStripColors(from: string, to: string, stripCount: number) {
   return out;
 }
 
-export const LoginScreen = memo(function LoginScreen() {
+type LoginScreenProps = {
+  onPressSignUp?: () => void;
+};
+
+export const LoginScreen = memo(function LoginScreen({
+  onPressSignUp,
+}: LoginScreenProps) {
   const insets = useSafeAreaInsets();
   const [phoneNumber, setPhoneNumber] = useState('');
   const [password, setPassword] = useState('');
@@ -88,7 +93,7 @@ export const LoginScreen = memo(function LoginScreen() {
         <View className="mb-20 mt-12 items-center">
           <View className="mb-4">
             <Image
-              source={{ uri: LOGO_URI }}
+              source={OFFMAKER_LOGO}
               className="h-28 w-28"
               resizeMode="contain"
               accessibilityLabel="OffMaker Logo"
@@ -155,7 +160,11 @@ export const LoginScreen = memo(function LoginScreen() {
 
         <View className="mb-4 mt-auto">
           <View className="flex-row items-center justify-center gap-6 font-label">
-            <Pressable hitSlop={10} accessibilityRole="link">
+            <Pressable
+              hitSlop={10}
+              accessibilityRole="button"
+              onPress={onPressSignUp}
+            >
               <Text className="text-xs tracking-tight text-on-surface/60 active:text-on-surface">
                 회원가입
               </Text>
